@@ -1,0 +1,18 @@
+name: Despliegue Continuo agents.md en vbox-server-3
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Descargar cambios, compilar Next.js y reiniciar servicio
+        run: |
+          cd /home/mario/agents-md
+          git fetch origin main
+          git reset --hard origin/main
+          npm ci
+          npm run build
+          sudo systemctl restart agents-md.service
